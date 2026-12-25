@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом!</title>
+    <link rel="stylesheet" href="cheat.css">
+</head>
+<body>
+
+    <div class="garland" id="garland"></div>
+
+    <!-- НОВОЕ: Летящий Дед Мороз -->
+    <div id="flying-santa" class="flying-santa" onclick="hitSanta()" title="Кликни по Деду Морозу!">🎅🛷🦌</div>
+
+    <!-- НОВОЕ: Гирлянда с новогодними фотографиями -->
+    <div class="photo-garland">
+        <div class="photo-card"><div class="photo-img">🎄</div><span>Ёлочка</span></div>
+        <div class="photo-card"><div class="photo-img">⛄</div><span>Снеговик</span></div>
+        <div class="photo-card"><div class="photo-img">🎁</div><span>Подарки</span></div>
+        <div class="photo-card"><div class="photo-img">🥂</div><span>Праздник</span></div>
+    </div>
+
+    <div class="card">
+        <h1 id="card-title">🎄 С Новым Годом! 🎄</h1>
+        <p>До наступления праздника осталось:</p>
+
+        <div class="timer">
+            <div class="time-box"><span id="days">00</span><small>Дней</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Часов</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Минут</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Секунд</small></div>
+        </div>
+
+        <p class="greeting-text" id="greeting">
+            Пусть этот год принесёт много счастья, удачи, ярких идей и исполнения самых заветных желаний!
+        </p>
+
+        <div class="name-input-group">
+            <input type="text" id="nameInput" placeholder="Введите имя получателя...">
+            <button class="green" onclick="personalizeCard()">Подписать</button>
+        </div>
+
+        <div class="controls">
+            <button class="gold" onclick="changeGreeting()">✨ Новое пожелание</button>
+            <button onclick="launchConfetti()">🎉 Запустить хлопушку</button>
+        </div>
+
+        <div>
+            <div class="gift-box" id="gift" onclick="openGift()" title="Нажми на подарок!">🎁</div>
+            <p id="gift-msg" class="gift-hint">Нажми на подарок, чтобы открыть!</p>
+        </div>
+    </div>
+
+    <div class="card games-section">
+        <h2>🎮 Новогодние мини-игры</h2>
+        <div class="controls">
+            <button class="green" onclick="startGame('snake')">🐍 Змейка</button>
+            <button class="gold" onclick="startGame('tetris')">🎁 Тетрис</button>
+            <button onclick="startGame('race')">🛷 Гонки на санках</button>
+        </div>
+
+        <div id="game-area" class="game-area" style="display: none;">
+            <div class="game-header">
+                <span id="game-title">Игра</span>
+                <span>Счёт: <b id="game-score">0</b></span>
+            </div>
+            <canvas id="gameCanvas" width="300" height="360"></canvas>
+
+            <!-- НОВОЕ: Экранные кнопки-стрелки для Змейки -->
+            <div id="snake-pad" class="snake-pad" style="display: none;">
+                <button onclick="setSnakeDir(0, -20)">⬆️</button>
+                <div class="snake-pad-row">
+                    <button onclick="setSnakeDir(-20, 0)">⬅️</button>
+                    <button onclick="setSnakeDir(0, 20)">⬇️</button>
+                    <button onclick="setSnakeDir(20, 0)">➡️</button>
+                </div>
+            </div>
+
+            <p id="game-controls-hint" class="gift-hint"></p>
+            <button onclick="stopGame()" style="margin-top: 10px; background: #555;">Закрыть игру</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="games.js"></script>
+</body>
+</html>
+
