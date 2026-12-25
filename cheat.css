@@ -1,0 +1,356 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1b3b6f 0%, #09152b 70%, #040914 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+.garland {
+    position: fixed;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.bulb {
+    width: 18px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ff4d4d;
+    box-shadow: 0 0 15px #ff4d4d;
+    animation: blink 1.5s infinite alternate;
+}
+
+.bulb:nth-child(2n) { background: #ffd700; box-shadow: 0 0 15px #ffd700; animation-delay: 0.4s; }
+.bulb:nth-child(3n) { background: #00e676; box-shadow: 0 0 15px #00e676; animation-delay: 0.8s; }
+.bulb:nth-child(4n) { background: #00b0ff; box-shadow: 0 0 15px #00b0ff; animation-delay: 1.2s; }
+
+@keyframes blink {
+    0% { opacity: 0.3; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: #fff;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    border-radius: 24px;
+    padding: 35px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+    position: relative;
+}
+
+h1 {
+    font-size: 2.3rem;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.time-box {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px 15px;
+    min-width: 75px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00e676;
+}
+
+.time-box small {
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+.greeting-text {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    min-height: 55px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+button {
+    background: linear-gradient(135deg, #e53935, #b71c1c);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 57, 53, 0.5);
+}
+
+button.gold { background: linear-gradient(135deg, #ffb300, #ff6f00); color: #111; }
+button.green { background: linear-gradient(135deg, #00c853, #1b5e20); }
+
+.name-input-group {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+input {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    width: 60%;
+}
+
+.gift-box {
+    font-size: 3.5rem;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 15px;
+    transition: transform 0.3s;
+    user-select: none;
+}
+
+.gift-box:hover {
+    transform: scale(1.15) rotate(8deg);
+}
+
+.gift-hint {
+    font-size: 0.9rem;
+    color: #ffd700;
+    margin-top: 5px;
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    z-index: 20;
+    pointer-events: none;
+    animation: confettiFall 2.5s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+/* --- СТИЛИ ДЛЯ ИГРОВОГО БЛОКА --- */
+.games-section {
+    margin-top: 25px;
+}
+
+.games-section h2 {
+    color: #ffd700;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.game-area {
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #00e676;
+}
+
+#gameCanvas {
+    background: #071124;
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+/* --- ЛЕТЯЩИЙ ДЕД МОРОЗ И ПОДАРКИ ИЗ МЕШКА --- */
+.flying-santa {
+    position: fixed;
+    top: 35px;
+    left: -200px;
+    font-size: 2.5rem;
+    cursor: crosshair;
+    z-index: 30;
+    user-select: none;
+    white-space: nowrap;
+    animation: flySanta 14s linear infinite;
+    transition: transform 0.2s;
+}
+
+.flying-santa:hover {
+    transform: scale(1.15);
+}
+
+@keyframes flySanta {
+    0% { left: -200px; transform: translateY(0px); }
+    25% { transform: translateY(-10px); }
+    50% { transform: translateY(5px); }
+    75% { transform: translateY(-8px); }
+    100% { left: 110vw; transform: translateY(0px); }
+}
+
+.santa-drop {
+    position: fixed;
+    font-size: 1.8rem;
+    z-index: 25;
+    pointer-events: none;
+    animation: dropGift 2.2s ease-in forwards;
+}
+
+@keyframes dropGift {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(90vh) rotate(360deg) scale(0.8); opacity: 0; }
+}
+
+/* --- ГИРЛЯНДА С НОВОГОДНИМИ ФОТОГРАФИЯМИ --- */
+.photo-garland {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 55px 0 20px 0;
+    z-index: 6;
+    position: relative;
+}
+
+.photo-card {
+    background: #fff;
+    color: #111;
+    padding: 8px 8px 12px 8px;
+    border-radius: 6px;
+    width: 95px;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    transform-origin: top center;
+    animation: swingPhoto 3s ease-in-out infinite alternate;
+    position: relative;
+}
+
+.photo-card::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 4px;
+    height: 12px;
+    background: #ffd700;
+    transform: translateX(-50%);
+}
+
+.photo-card:nth-child(2n) { animation-delay: 0.7s; }
+.photo-card:nth-child(3n) { animation-delay: 1.4s; }
+
+@keyframes swingPhoto {
+    0% { transform: rotate(-6deg); }
+    100% { transform: rotate(6deg); }
+}
+
+.photo-img {
+    background: linear-gradient(135deg, #1b3b6f, #0d2142);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.3rem;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+
+.photo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-card span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #b71c1c;
+}
+
+/* --- ЭКРАННЫЕ СТРЕЛКИ ДЛЯ ЗМЕЙКИ --- */
+.snake-pad {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.snake-pad-row {
+    display: flex;
+    gap: 8px;
+}
+
+.snake-pad button {
+    padding: 10px 16px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
